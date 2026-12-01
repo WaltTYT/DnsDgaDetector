@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1100" viewBox="0 0 1200 1100" role="img" aria-label="DnsDgaDetector 代码结构图">
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+    .title { font-size: 26px; font-weight: 700; fill: #111827; }
+    .sub { font-size: 13px; fill: #6B7280; }
+    .foot { font-size: 11px; fill: #9CA3AF; }
+    .sec { font-size: 14px; font-weight: 600; fill: #02743B; }
+    .fname { font-family: Consolas, "JetBrains Mono", monospace; font-size: 12px; fill: #1F2937; }
+    .fdesc { font-size: 12px; fill: #5B6470; }
+    .box { fill: #F8F8FA; stroke: #E4E4EA; stroke-width: 1; }
+    .sep { stroke: #E4E4EA; stroke-width: 1; }
+  </style>
+  <rect x="0" y="0" width="1200" height="1100" fill="#FFFFFF"></rect>
+
+  <text class="title" x="40" y="52">DnsDgaDetector 代码结构图</text>
+  <text class="sub" x="40" y="78">入口 → 流程模块 → 测试 → 数据与产物 → 文档；文件名为实际路径，括号内为数量</text>
+
+  <rect class="box" x="40" y="100" width="560" height="232" rx="10"></rect>
+  <text class="sec" x="60" y="126">根目录（6 个）</text>
+  <line class="sep" x1="56" y1="138" x2="584" y2="138"></line>
+  <text class="fname" x="60" y="160">run_all.py</text>
+  <text class="fdesc" x="250" y="160">一键流水线：九阶段串联与冻结校验</text>
+  <text class="fname" x="60" y="192">config.json</text>
+  <text class="fdesc" x="250" y="192">窗口/阈值/模型/预算，不含 Key</text>
+  <text class="fname" x="60" y="224">requirements.txt</text>
+  <text class="fdesc" x="250" y="224">Python 依赖锁定版本</text>
+  <text class="fname" x="60" y="256">environment.yml</text>
+  <text class="fdesc" x="250" y="256">Conda 环境定义</text>
+  <text class="fname" x="60" y="288">README.md</text>
+  <text class="fdesc" x="250" y="288">安装、运行与仓库内容边界</text>
+  <text class="fname" x="60" y="320">AGENTS.md</text>
+  <text class="fdesc" x="250" y="320">Agent 工作规范与数据红线</text>
+
+  <rect class="box" x="40" y="348" width="560" height="328" rx="10"></rect>
+  <text class="sec" x="60" y="374">src/ 流程模块（9 个）</text>
+  <line class="sep" x1="56" y1="386" x2="584" y2="386"></line>
+  <text class="fname" x="60" y="408">prepare_data.py</text>
+  <text class="fdesc" x="250" y="408">清洗、去重、冲突检查与 eTLD+1 划分</text>
+  <text class="fname" x="60" y="440">gen_dga.py</text>
+  <text class="fdesc" x="250" y="440">三种教学 DGA 生成，seed 可复现</text>
+  <text class="fname" x="60" y="472">gen_log.py</text>
+  <text class="fdesc" x="250" y="472">5 万条模拟 DNS 查询日志</text>
+  <text class="fname" x="60" y="504">dns_demo.py</text>
+  <text class="fdesc" x="250" y="504">教材 DNS 查询与报文逐字段解码</text>
+  <text class="fname" x="60" y="536">features.py</text>
+  <text class="fdesc" x="250" y="536">熵 H、频率 F、间隔 I 特征计算</text>
+  <text class="fname" x="60" y="568">baseline.py</text>
+  <text class="fdesc" x="250" y="568">仅 train 正常样本拟合 P99/P99/P1</text>
+  <text class="fname" x="60" y="600">rule_engine.py</text>
+  <text class="fdesc" x="250" y="600">E / B / R 规则判定与阈值比较</text>
+  <text class="fname" x="60" y="632">llm_judge.py</text>
+  <text class="fdesc" x="250" y="632">仅 E=1 且 B=0 的复核、缓存与改判</text>
+  <text class="fname" x="60" y="664">evaluate.py</text>
+  <text class="fdesc" x="250" y="664">双口径混淆矩阵、指标与对比图</text>
+
+  <rect class="box" x="40" y="692" width="560" height="360" rx="10"></rect>
+  <text class="sec" x="60" y="718">tests/ 测试（10 个）</text>
+  <line class="sep" x1="56" y1="730" x2="584" y2="730"></line>
+  <text class="fname" x="60" y="752">conftest.py</text>
+  <text class="fdesc" x="250" y="752">把 src/ 注入 sys.path</text>
+  <text class="fname" x="60" y="784">test_prepare_data.py</text>
+  <text class="fdesc" x="250" y="784">去重、冲突、划分与原子写入</text>
+  <text class="fname" x="60" y="816">test_gen_dga.py</text>
+  <text class="fdesc" x="250" y="816">三算法确定性、seed 复现</text>
+  <text class="fname" x="60" y="848">test_gen_log.py</text>
+  <text class="fdesc" x="250" y="848">配额、窗口放置与摘要复算</text>
+  <text class="fname" x="60" y="880">test_features.py</text>
+  <text class="fdesc" x="250" y="880">熵、PSL、窗口对齐、缺失间隔</text>
+  <text class="fname" x="60" y="912">test_decisions.py</text>
+  <text class="fdesc" x="250" y="912">改判表与失败降级路径</text>
+  <text class="fname" x="60" y="944">test_evaluate.py</text>
+  <text class="fdesc" x="250" y="944">混淆矩阵、零分母与集合关系</text>
+  <text class="fname" x="60" y="976">test_llm_judge.py</text>
+  <text class="fdesc" x="250" y="976">缓存键、JSON 校验与重试</text>
+  <text class="fname" x="60" y="1008">test_llm_smoke.py</text>
+  <text class="fdesc" x="250" y="1008">超时/限流/非法 JSON 降级</text>
+  <text class="fname" x="60" y="1040">test_run_all.py</text>
+  <text class="fdesc" x="250" y="1040">参数、seed、冻结校验与清单合并</text>
+
+  <rect class="box" x="640" y="100" width="560" height="200" rx="10"></rect>
+  <text class="sec" x="660" y="126">data/ 输入（5 项）</text>
+  <line class="sep" x1="656" y1="138" x2="1184" y2="138"></line>
+  <text class="fname" x="660" y="160">data/raw/</text>
+  <text class="fdesc" x="850" y="160">榜单、公开 DGA、难负样本、PSL 快照</text>
+  <text class="fname" x="660" y="192">data/sources.md</text>
+  <text class="fdesc" x="850" y="192">来源 URL、日期、许可与哈希</text>
+  <text class="fname" x="660" y="224">data/splits.csv</text>
+  <text class="fdesc" x="850" y="224">train/val/test 划分（未入库）</text>
+  <text class="fname" x="660" y="256">data/dns_log.csv</text>
+  <text class="fdesc" x="850" y="256">5 万行合成日志（未入库）</text>
+  <text class="fname" x="660" y="288">data/normal_domains.txt</text>
+  <text class="fdesc" x="850" y="288">清洗后正常域名（未入库）</text>
+
+  <rect class="box" x="640" y="316" width="560" height="232" rx="10"></rect>
+  <text class="sec" x="660" y="342">results/ 产物（6 项）</text>
+  <line class="sep" x1="656" y1="354" x2="1184" y2="354"></line>
+  <text class="fname" x="660" y="376">results/baseline.json</text>
+  <text class="fdesc" x="850" y="376">冻结阈值与拟合元数据</text>
+  <text class="fname" x="660" y="408">results/features.csv</text>
+  <text class="fdesc" x="850" y="408">逐样本特征、规则与 LLM 结论</text>
+  <text class="fname" x="660" y="440">results/llm_cache.jsonl</text>
+  <text class="fdesc" x="850" y="440">LLM 响应缓存（离线复算）</text>
+  <text class="fname" x="660" y="472">results/metrics.json</text>
+  <text class="fdesc" x="850" y="472">双口径指标与分组统计</text>
+  <text class="fname" x="660" y="504">results/run_manifest.json</text>
+  <text class="fdesc" x="850" y="504">冻结标记、哈希与阶段记录</text>
+  <text class="fname" x="660" y="536">results/figures/</text>
+  <text class="fdesc" x="850" y="536">基线分布图与指标对比图</text>
+
+  <rect class="box" x="640" y="564" width="560" height="232" rx="10"></rect>
+  <text class="sec" x="660" y="590">docs/ · prompts/ · report/（6 项）</text>
+  <line class="sep" x1="656" y1="602" x2="1184" y2="602"></line>
+  <text class="fname" x="660" y="624">docs/plans/</text>
+  <text class="fdesc" x="850" y="624">D1–D14 设计与交接文档</text>
+  <text class="fname" x="660" y="656">docs/specs/</text>
+  <text class="fdesc" x="850" y="656">路线图与各阶段实现计划</text>
+  <text class="fname" x="660" y="688">docs/DNS…全流程图.png</text>
+  <text class="fdesc" x="850" y="688">流水线总览图</text>
+  <text class="fname" x="660" y="720">prompts/dga_judge_prompt.md</text>
+  <text class="fdesc" x="850" y="720">版本化提示模板</text>
+  <text class="fname" x="660" y="752">report/实习报告.md</text>
+  <text class="fdesc" x="850" y="752">主报告正文</text>
+  <text class="fname" x="660" y="784">report/数据来源说明.md</text>
+  <text class="fdesc" x="850" y="784">URL / 日期 / 许可汇总</text>
+
+  <text class="foot" x="40" y="1076">生成于 2026-11-25 · 完整目录树、分工与测试命令见 AGENTS.md 第 3、6 节</text>
+</svg>
